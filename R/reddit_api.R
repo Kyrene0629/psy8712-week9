@@ -28,3 +28,17 @@ rstats_tbl <- as_tibble(rstats_content$threads) |>
     upvotes = score
   )
 
+
+# Visualization
+# show tidyverse visualization of the relationship between upvotes and comments
+# i create a scatterplot with a linear model to show the strength of the relationship
+ggplot(rstats_tbl, aes(x = upvotes, y = comments)) +
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(
+    x = "Upvotes",
+    y = "Comments",
+    title = "Relationship Between Upvotes and Comments on rstats Posts"
+  )
+
+
