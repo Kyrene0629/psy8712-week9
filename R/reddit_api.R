@@ -42,3 +42,40 @@ ggplot(rstats_tbl, aes(x = upvotes, y = comments)) +
   )
 
 
+# Analysis
+rstats_cor <- cor.test(
+  x = rstats_tbl$upvotes,
+  y = rstats_tbl$comments
+)
+rstats_cor
+
+# Publication
+cor_value <- unname(rstats_cor$estimate)
+df_value <- unname(rstats_cor$parameter)
+p_value <- rstats_cor$p.value
+cor_text <- sprintf("%.2f", cor_value)
+cor_text <- sub("^0", "", cor_text)
+cor_text <- sub("^-0", "-.", cor_text)
+p_text <- sprintf("%.2f", p_value)
+p_text <- sub("^0", "", p_text)
+sig_text <- ifelse(
+  test = p_value < .05,
+  yes = "was",
+  no = "was not"
+)
+
+publication_text <- paste0(
+  "The correlation between upvotes and comments was r(",
+  sprintf("%.0f", df_value),
+  ") = ",
+  cor_text,
+  ", p = ",
+  p_text,
+  ". This test ",
+  sig_text,
+  " statistically significant."
+)
+
+cat(publication_text, "\n")
+
+
