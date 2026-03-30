@@ -73,7 +73,7 @@ cnbc_aov <- aov(
 
 # show the ANOVA result in the console
 anova(cnbc_aov)
-# save the summary table into anova_tbl to set up for building the ublication sentence
+# save the summary table into anova_tbl to set up for building the publication sentence
 anova_tbl <- summary(cnbc_aov)[[1]]
 
 
