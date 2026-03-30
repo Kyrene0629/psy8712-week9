@@ -48,16 +48,14 @@ cnbc_tbl <- bind_rows(cnbc_list) |>
 
 
 # Visualization
-ggplot(
-  data = cnbc_tbl,
-  mapping = aes(x = source, y = length)
-) +
+cnbc_plot <- ggplot(cnbc_tbl,aes(x = source, y = length)) +
   geom_boxplot() +
   labs(
     x = "Source",
     y = "Headline Length",
     title = "Headline Length by CNBC Source"
   )
+cnbc_plot
 
 
 # Analysis
@@ -75,9 +73,11 @@ dfn_value <- anova_tbl[1, "Df"]
 dfd_value <- anova_tbl[2, "Df"]
 f_value <- anova_tbl[1, "F value"]
 p_value <- anova_tbl[1, "Pr(>F)"]
+
 f_text <- sprintf("%.2f", f_value)
 p_text <- sprintf("%.2f", p_value)
 p_text <- sub("^0", "", p_text)
+
 sig_text <- ifelse(
   test = p_value < .05,
   yes = "was",
